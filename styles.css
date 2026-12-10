@@ -86,6 +86,9 @@ em, i { font-style: italic; }
   box-shadow: 0 0 0 8px var(--paper), 0 0 0 9px var(--line), 0 18px 40px rgba(29, 58, 50, .18);
 }
 .monogram--large::after { width: 20px; height: 20px; top: 10px; right: 10px; border: 4px solid var(--paper); }
+.monogram--photo { overflow: visible; background: var(--line); }
+.monogram--photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.monogram--photo::after { display: none; }
 
 /* Hero */
 .hero {
@@ -164,10 +167,6 @@ em, i { font-style: italic; }
 }
 .section-head { position: relative; }
 .section-head h2 { font-size: 1.75rem; position: sticky; top: 90px; }
-.section-kicker {
-  font-family: var(--serif); font-style: italic; color: var(--accent);
-  font-size: 1rem; margin-bottom: .35rem;
-}
 .section-body { min-width: 0; }
 .prose p { max-width: 44rem; }
 .subhead { font-size: 1.25rem; margin: 2rem 0 1rem; }
@@ -233,6 +232,23 @@ em, i { font-style: italic; }
   font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--accent);
 }
 .pubs .me { font-weight: 600; color: var(--ink); }
+/* In-text links: quiet until hovered */
+.pub-title, .entry-org a, .entry-main h3 a, .journal a, .talks a {
+  color: inherit; text-decoration: none;
+  background-image: linear-gradient(var(--line), var(--line));
+  background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
+  transition: color .15s ease, background-image .15s ease;
+}
+.pub-title:hover, .entry-org a:hover, .entry-main h3 a:hover, .journal a:hover, .talks a:hover {
+  color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-soft); background-image: none;
+}
+.pub-doi {
+  font-size: .82rem; color: var(--ink-2); text-decoration: none; overflow-wrap: anywhere;
+  border-bottom: 1px dotted var(--accent-soft);
+}
+.pub-doi:hover { color: var(--accent); border-bottom-style: solid; }
+.profile-links a { color: #fff; overflow-wrap: anywhere; }
+.profile-links a:hover { color: #f2c992; }
 .pub-meta { color: var(--muted); font-size: .88rem; white-space: normal; }
 
 /* Talks */
@@ -339,7 +355,6 @@ em, i { font-style: italic; }
   .section { display: block; padding: 12pt 0 0; animation: none; }
   .section-head { display: flex; align-items: baseline; gap: 6pt; border-bottom: 1px solid #999; margin-bottom: 6pt; padding-bottom: 2pt; }
   .section-head h2 { font-size: 13pt; position: static; }
-  .section-kicker { display: none; }
   .entry { grid-template-columns: 105pt 1fr; gap: 8pt; padding-bottom: 7pt; break-inside: avoid; }
   .entry-main { border: 0; padding: 0; }
   .entry-main::before { display: none; }
@@ -357,6 +372,9 @@ em, i { font-style: italic; }
   .contact-label { color: #555; }
   .tags li { border: 1px solid #999; padding: 1pt 6pt; }
   a { color: #000; text-decoration: none; }
+  .pub-title, .entry-org a, .entry-main h3 a, .journal a, .talks a { background-image: none; }
+  .pub-doi { border-bottom: 0; white-space: normal; font-size: 8.5pt; }
+  .profile-links a { color: #000; }
   h2, h3 { break-after: avoid; }
   .site-footer { border: 0; padding: 10pt 0 0; background: none; }
 }
