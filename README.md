@@ -1,6 +1,6 @@
 # Entaj Tarafder: personal academic website
 
-A single-page static site built from Dr Entaj Tarafder's curriculum vitae (dated 08 October 2026).
+A single-page static site built from Entaj Tarafder's curriculum vitae (dated 08 October 2026).
 
 ## Files
 
